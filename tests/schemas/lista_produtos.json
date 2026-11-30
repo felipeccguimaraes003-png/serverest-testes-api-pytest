@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /produtos",
+  "type": "object",
+  "required": ["quantidade", "produtos"],
+  "properties": {
+    "quantidade": { "type": "integer", "minimum": 0 },
+    "produtos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nome", "preco", "descricao", "quantidade", "_id"],
+        "properties": {
+          "nome": { "type": "string" },
+          "preco": { "type": "integer", "minimum": 1 },
+          "descricao": { "type": "string" },
+          "quantidade": { "type": "integer", "minimum": 0 },
+          "_id": { "type": "string", "pattern": "^[A-Za-z0-9]{16}$" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

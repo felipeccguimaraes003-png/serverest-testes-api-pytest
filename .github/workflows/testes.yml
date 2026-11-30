@@ -1,0 +1,77 @@
+name: Testes de API
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # a cada 3 dias, para o placar nunca ficar "antigo" (limite de 7 dias)
+    - cron: '0 9 */3 * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    services:
+      serverest:
+        image: paulogoncalvesbh/serverest:latest
+        ports:
+          - 3000:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Esperar a ServeRest subir
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/produtos > /dev/null && exit 0
+            sleep 2
+          done
+          echo "A ServeRest não respondeu" && exit 1
+
+      - name: Rodar os testes
+        id: pytest
+        continue-on-error: true
+        env:
+          SERVEREST_URL: http://localhost:3000
+          SERVEREST_VERSAO: ServeRest (Docker, imagem latest)
+        run: pytest
+
+      # o site sai mesmo com falha: o placar mostra o GAME OVER com os testes que quebraram
+      - name: Guardar o site com o resultado
+        if: always()
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Marcar a execução como falha se algum teste falhou
+        if: steps.pytest.outcome == 'failure'
+        run: exit 1
+
+  publicar:
+    needs: testes
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "projeto": "pytest",
+  "executadoEm": "2026-11-12T22:40:00Z",
+  "commit": "exemplo",
+  "execucaoUrl": "https://github.com/felipeccguimaraes003-png",
+  "relatorioUrl": "https://github.com/felipeccguimaraes003-png",
+  "ambiente": {
+    "api": "ServeRest 3.4.1",
+    "baseUrl": "http://localhost:3000",
+    "ferramenta": "pytest"
+  },
+  "totais": {
+    "aprovados": 30,
+    "falhas": 0,
+    "ignorados": 0
+  },
+  "testes": [
+    {
+      "id": "SR-AUTH-001",
+      "nome": "Login válido devolve token",
+      "status": "aprovado",
+      "categoria": "autenticacao"
+    },
+    {
+      "id": "SR-AUTH-002",
+      "nome": "Senha incorreta devolve 401",
+      "status": "aprovado",
+      "categoria": "autenticacao"
+    },
+    {
+      "id": "SR-AUTH-003",
+      "nome": "E-mail não cadastrado devolve 401",
+      "status": "aprovado",
+      "categoria": "autenticacao"
+    },
+    {
+      "id": "SR-AUTH-004",
+      "nome": "Rota protegida sem token devolve 401",
+      "status": "aprovado",
+      "categoria": "autenticacao"
+    },
+    {
+      "id": "SR-AUTH-005",
+      "nome": "Token inválido devolve 401",
+      "status": "aprovado",
+      "categoria": "autenticacao"
+    },
+    {
+      "id": "SR-USER-001",
+      "nome": "Cadastro de usuário válido devolve 201",
+      "status": "aprovado",
+      "categoria": "usuarios"
+    },
+    {
+      "id": "SR-USER-002",
+      "nome": "E-mail duplicado devolve 400",
+      "status": "aprovado",
+      "categoria": "usuarios"
+    },
+    {
+      "id": "SR-USER-003",
+      "nome": "PUT com ID inexistente cria novo cadastro",
+      "status": "aprovado",
+      "categoria": "usuarios"
+    },
+    {
+      "id": "SR-USER-004",
+      "nome": "Não exclui usuário com carrinho",
+      "status": "aprovado",
+      "categoria": "usuarios"
+    },
+    {
+      "id": "SR-USER-005",
+      "nome": "Busca por ID inválido devolve 400",
+      "status": "aprovado",
+      "categoria": "usuarios"
+    },
+    {
+      "id": "SR-PROD-001",
+      "nome": "Admin cadastra produto",
+      "status": "aprovado",
+      "categoria": "produtos"
+    },
+    {
+      "id": "SR-PROD-002",
+      "nome": "Usuário comum recebe 403 ao cadastrar produto",
+      "status": "aprovado",
+      "categoria": "permissao"
+    },
+    {
+      "id": "SR-PROD-003",
+      "nome": "Nome de produto duplicado devolve 400",
+      "status": "aprovado",
+      "categoria": "produtos"
+    },
+    {
+      "id": "SR-PROD-004",
+      "nome": "Admin edita produto",
+      "status": "aprovado",
+      "categoria": "produtos"
+    },
+    {
+      "id": "SR-PROD-005",
+      "nome": "Não exclui produto que está em carrinho",
+      "status": "aprovado",
+      "categoria": "produtos"
+    },
+    {
+      "id": "SR-PROD-006",
+      "nome": "Usuário comum recebe 403 ao excluir produto",
+      "status": "aprovado",
+      "categoria": "permissao"
+    },
+    {
+      "id": "SR-CART-001",
+      "nome": "Criar carrinho baixa o estoque",
+      "status": "aprovado",
+      "categoria": "estoque"
+    },
+    {
+      "id": "SR-CART-002",
+      "nome": "Cancelar compra devolve o estoque",
+      "status": "aprovado",
+      "categoria": "estoque"
+    },
+    {
+      "id": "SR-CART-003",
+      "nome": "Concluir compra mantém a baixa",
+      "status": "aprovado",
+      "categoria": "estoque"
+    },
+    {
+      "id": "SR-CART-004",
+      "nome": "Quantidade maior que o estoque devolve 400",
+      "status": "aprovado",
+      "categoria": "estoque"
+    },
+    {
+      "id": "SR-CART-005",
+      "nome": "Segundo carrinho do mesmo usuário devolve 400",
+      "status": "aprovado",
+      "categoria": "estoque"
+    },
+    {
+      "id": "SR-CART-006",
+      "nome": "Produto repetido no carrinho devolve 400",
+      "status": "aprovado",
+      "categoria": "estoque"
+    },
+    {
+      "id": "SR-CART-007",
+      "nome": "Carrinho com produto inexistente devolve 400",
+      "status": "aprovado",
+      "categoria": "estoque"
+    },
+    {
+      "id": "SR-CONT-001",
+      "nome": "Login segue o contrato JSON",
+      "status": "aprovado",
+      "categoria": "contrato"
+    },
+    {
+      "id": "SR-CONT-002",
+      "nome": "Lista de usuários segue o contrato JSON",
+      "status": "aprovado",
+      "categoria": "contrato"
+    },
+    {
+      "id": "SR-CONT-003",
+      "nome": "Lista de produtos segue o contrato JSON",
+      "status": "aprovado",
+      "categoria": "contrato"
+    },
+    {
+      "id": "SR-CONT-004",
+      "nome": "Carrinho segue o contrato JSON",
+      "status": "aprovado",
+      "categoria": "contrato"
+    },
+    {
+      "id": "SR-CONT-005",
+      "nome": "E-mail sem @ é recusado",
+      "status": "aprovado",
+      "categoria": "contrato"
+    },
+    {
+      "id": "SR-CONT-006",
+      "nome": "Preço negativo é recusado",
+      "status": "aprovado",
+      "categoria": "contrato"
+    },
+    {
+      "id": "SR-CONT-007",
+      "nome": "Campo obrigatório vazio é recusado",
+      "status": "aprovado",
+      "categoria": "contrato"
+    }
+  ]
+}

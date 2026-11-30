@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /carrinhos/{_id}",
+  "type": "object",
+  "required": ["produtos", "precoTotal", "quantidadeTotal", "idUsuario", "_id"],
+  "properties": {
+    "produtos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["idProduto", "quantidade", "precoUnitario"],
+        "properties": {
+          "idProduto": { "type": "string", "pattern": "^[A-Za-z0-9]{16}$" },
+          "quantidade": { "type": "integer", "minimum": 1 },
+          "precoUnitario": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "precoTotal": { "type": "integer", "minimum": 0 },
+    "quantidadeTotal": { "type": "integer", "minimum": 1 },
+    "idUsuario": { "type": "string", "pattern": "^[A-Za-z0-9]{16}$" },
+    "_id": { "type": "string", "pattern": "^[A-Za-z0-9]{16}$" }
+  },
+  "additionalProperties": false
+}
