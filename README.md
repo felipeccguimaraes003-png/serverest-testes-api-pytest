@@ -108,3 +108,8 @@ Os números vêm só da execução. Se a API não responder, todos os testes fal
 - Menus navegáveis por setas, Home e End. As abas seguem o padrão ARIA.
 - Som desligado por padrão.
 - Código Konami liga a tela de tubo.
+
+## Projetos irmãos
+
+- [Passa no caixa?](https://github.com/felipeccguimaraes003-png/serverest-postman-newman): a jornada de compra no Postman, rodada pelo Newman.
+- [Pode liberar?](https://github.com/felipeccguimaraes003-png/serverest-documentacao-qa): plano de teste, casos, matriz de rastreabilidade e bug reports. Cada teste daqui está ligado a um caso de lá, e a [página](https://felipeccguimaraes003-png.github.io/serverest-documentacao-qa/) usa a última rodada deste projeto para dizer se pode liberar.
