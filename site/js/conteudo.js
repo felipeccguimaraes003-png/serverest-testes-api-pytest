@@ -87,8 +87,8 @@ export const PROJETO = {
     'Subo a ServeRest limpinha num container Docker.',
     'Cada teste monta a própria massa: admin, cliente, token e produto. Nada compartilhado, nada de "funciona na minha máquina".',
     'Leio o saldo, faço a operação, leio o saldo de novo. Se a conta não fecha, o teste grita.',
-    'No fim, apago tudo o que criei, na ordem que a API permite (carrinho, produto, usuário).',
-    'Um plugin meu grava o resultado.json com cada requisição. É ele que alimenta o replay desta página.',
+    'No fim, os testes apagam tudo o que criaram, na ordem que a API permite (carrinho, produto, usuário).',
+    'Um plugin de pytest deste projeto grava o resultado.json com cada requisição. É ele que alimenta o replay desta página.',
   ],
   ferramentas: [
     ['pytest', 'Acha os testes, roda e compara esperado com obtido. O juiz da partida.'],
@@ -121,7 +121,7 @@ export const PROJETO = {
     intro: 'Quer ver com os próprios olhos? Cinco comandos e você tem a mesma rodada na sua máquina.',
     requisitos: ['Python 3.12 ou mais novo', 'Docker Desktop aberto', 'Git'],
     comandos: [
-      ['1. Subir a ServeRest', 'docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:latest'],
+      ['1. Subir a ServeRest', 'docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:3.5.0'],
       ['2. Baixar o projeto', `git clone https://github.com/${USUARIO}/${REPO}.git; cd ${REPO}`],
       ['3. Instalar as dependências', 'python -m venv .venv; .venv\\Scripts\\Activate.ps1; pip install -r requirements.txt'],
       ['4. Rodar os testes', 'pytest'],

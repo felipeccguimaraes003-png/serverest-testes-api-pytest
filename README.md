@@ -16,14 +16,14 @@ A página (pasta `site/`) reproduz a última execução real do CI num visual de
 | Carrinho e estoque | SR-CART-001 a 007 | Criar baixa o estoque, cancelar devolve, concluir mantém, sem estoque, duplicados, produto inexistente |
 | Contrato | SR-CONT-001 a 007 | Schemas JSON de login, listas e carrinho; e-mail, preço e campo vazio inválidos |
 
-Os comportamentos esperados foram conferidos no Swagger oficial da ServeRest (versão 3.4.1) e na API rodando.
+Os comportamentos esperados foram conferidos no Swagger oficial da ServeRest (versão 3.5.0) e na API rodando.
 
 ## Rodar na sua máquina
 
 Precisa de Python 3.12 ou mais novo, Docker Desktop aberto e Git.
 
 ```powershell
-docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:latest
+docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:3.5.0
 ```
 
 ```powershell

@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       serverest:
-        image: paulogoncalvesbh/serverest:latest
+        image: paulogoncalvesbh/serverest:3.5.0
         ports:
           - 3000:3000
     steps:
@@ -48,7 +48,7 @@ jobs:
         continue-on-error: true
         env:
           SERVEREST_URL: http://localhost:3000
-          SERVEREST_VERSAO: ServeRest (Docker, imagem latest)
+          SERVEREST_VERSAO: ServeRest 3.5.0 (Docker)
         run: pytest
 
       # o site sai mesmo com falha: o placar mostra o GAME OVER com os testes que quebraram

@@ -6,7 +6,7 @@
   "execucaoUrl": "https://github.com/felipeccguimaraes003-png",
   "relatorioUrl": "https://github.com/felipeccguimaraes003-png",
   "ambiente": {
-    "api": "ServeRest 3.4.1",
+    "api": "ServeRest 3.5.0",
     "baseUrl": "http://localhost:3000",
     "ferramenta": "newman 6.2.3"
   },
